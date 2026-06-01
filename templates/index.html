@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Industrial AI Monitoring System</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <!-- ICONS -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>
+                <i class="fa-solid fa-microchip"></i>
+                INDUSTRIAL AI
+            </h2>
+
+        </div>
+
+        <ul>
+
+            <li onclick="mostrarTela('dashboard')">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Dashboard
+
+            </li>
+
+            <li onclick="mostrarTela('maquinas')">
+
+                <i class="fa-solid fa-industry"></i>
+
+                Máquinas
+
+            </li>
+
+            <li onclick="mostrarTela('alertas')">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Alertas
+
+            </li>
+
+            <li onclick="mostrarTela('ia')">
+
+                <i class="fa-solid fa-robot"></i>
+
+                Inteligência Artificial
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>
+                    Industrial AI Monitoring System
+                </h1>
+
+                <p>
+                    Plataforma inteligente de monitoramento industrial,
+                    manutenção preditiva e análise operacional em tempo real.
+                </p>
+
+            </div>
+
+            <div class="user-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>Administrador</span>
+
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard"
+        class="tela">
+
+            <!-- CARDS -->
+
+            <section class="cards">
+
+                <div class="card">
+
+                    <div class="icon-card">
+
+                        <i class="fa-solid fa-industry"></i>
+
+                    </div>
+
+                    <h3>Máquinas</h3>
+
+                    <p>{{ maquinas }}</p>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="icon-card">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    </div>
+
+                    <h3>Falhas</h3>
+
+                    <p>{{ falhas }}</p>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="icon-card">
+
+                        <i class="fa-solid fa-chart-simple"></i>
+
+                    </div>
+
+                    <h3>Eficiência</h3>
+
+                    <p>{{ eficiencia }}%</p>
+
+                </div>
+
+            </section>
+
+            <!-- STATUS -->
+
+            <section class="status-grid">
+
+                <div class="status-card">
+
+                    <h2>
+                        <i class="fa-solid fa-temperature-high"></i>
+                        Temperatura
+                    </h2>
+
+                    <div class="status online">
+
+                        NORMAL
+
+                    </div>
+
+                </div>
+
+                <div class="status-card">
+
+                    <h2>
+                        <i class="fa-solid fa-gauge-high"></i>
+                        Vibração
+                    </h2>
+
+                    <div class="status warning">
+
+                        ATENÇÃO
+
+                    </div>
+
+                </div>
+
+                <div class="status-card">
+
+                    <h2>
+                        <i class="fa-solid fa-bolt"></i>
+                        Energia
+                    </h2>
+
+                    <div class="status danger">
+
+                        CRÍTICO
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- MAQUINAS -->
+
+        <section id="maquinas"
+        class="tela hidden">
+
+            <div class="section-title">
+
+                <h1>
+                    Máquinas Industriais
+                </h1>
+
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Máquina M-01</h3>
+
+                    <p>Operando</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Máquina M-02</h3>
+
+                    <p>Atenção</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Máquina M-03</h3>
+
+                    <p>Crítico</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Máquina M-04</h3>
+
+                    <p>Operando</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ALERTAS -->
+
+        <section id="alertas"
+        class="tela hidden">
+
+            <div class="section-title">
+
+                <h1>
+                    Alertas do Sistema
+                </h1>
+
+            </div>
+
+            <div class="alert danger">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                Temperatura crítica detectada na máquina M-03
+
+            </div>
+
+            <div class="alert warning">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Vibração acima do normal na máquina M-02
+
+            </div>
+
+            <div class="alert warning">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                Consumo elevado de energia identificado
+
+            </div>
+
+        </section>
+
+        <!-- IA -->
+
+        <section id="ia"
+        class="tela hidden">
+
+            <div class="section-title">
+
+                <h1>
+                    Inteligência Artificial
+                </h1>
+
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Precisão da IA</h3>
+
+                    <p>98%</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Previsões Realizadas</h3>
+
+                    <p>154</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Falhas Evitadas</h3>
+
+                    <p>32</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Eficiência Preditiva</h3>
+
+                    <p>96%</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function mostrarTela(idTela){
+
+            let telas =
+                document.querySelectorAll(".tela");
+
+            telas.forEach(tela => {
+
+                tela.classList.add("hidden");
+
+            });
+
+            document
+                .getElementById(idTela)
+                .classList.remove("hidden");
+        }
+
+    </script>
+
+</body>
+
+</html>
